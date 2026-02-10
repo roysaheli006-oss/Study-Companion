@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Welcome</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Splash Screen (ALWAYS visible first) -->
+  <div id="splash">
+    <h1>📘 Study Companion</h1>
+    <p>Study that adapts to how you feel</p>
+  </div>
+
+  <!-- Login Box (hidden initially) -->
+  <div id="login-box" class="container hidden">
+    <h2>👋 Welcome</h2>
+    <p class="soft-text">Just so I know who you are 🌷</p>
+
+    <div class="add-task">
+      <input type="text" id="username" placeholder="Your name">
+      <input type="tel" id="mobile" placeholder="Mobile number">
+      <button class="btn add" onclick="login()">Continue</button>
+    </div>
+  </div>
+
+  <script>
+    // Always show splash first
+    setTimeout(() => {
+      const user = localStorage.getItem("user");
+
+      document.getElementById("splash").style.display = "none";
+
+      if (user) {
+        // already logged in → go home
+        window.location.href = "homepage.html";
+      } else {
+        // not logged in → show login
+        document.getElementById("login-box").classList.remove("hidden");
+      }
+    }, 2500);
+
+    function login() {
+      const name = document.getElementById("username").value.trim();
+      const mobile = document.getElementById("mobile").value.trim();
+
+      if (!name || !mobile) {
+        alert("Hey, fill both 🫶");
+        return;
+      }
+
+      localStorage.setItem("user", JSON.stringify({ name, mobile }));
+      window.location.href = "homepage.html";
+    }
+  </script>
+
+</body>
+</html>

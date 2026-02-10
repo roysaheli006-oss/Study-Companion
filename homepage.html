@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Study Companion</title>
+  <link rel="stylesheet" href="style.css">
+
+  <script>
+    const user = localStorage.getItem("user");
+    if (!user) {
+      window.location.href = "index.html"; // back to login
+    }
+  </script>
+</head>
+
+<body>
+   <button class="btn danger logout-btn" onclick="logout()">
+    🚪 Log out
+  </button>
+  <!-- Main Content -->
+  <div id="main" class="container hidden">
+    <h2>Welcome 👋</h2>
+    <p class="intro-text">
+      Your academic companion that understands stress, deadlines, and progress —
+      and helps you study without burnout.
+    </p>
+
+    <div class="features">
+
+      <a href="timer.html" class="feature-link">
+        <div class="feature-card">
+          <h3>⏱ Stress-Aware Study Timer</h3>
+          <p>
+            Start a study session based on how stressed you feel.
+            The timer automatically adjusts study and break durations
+            so you stay productive without pushing yourself too hard.
+          </p>
+        </div>
+      </a>
+
+      <a href="todo.html" class="feature-link">
+        <div class="feature-card">
+          <h3>📝 Smart To-Do List</h3>
+          <p>
+            Organize assignments and exams with deadlines.
+            Track progress and reduce last-minute panic.
+          </p>
+        </div>
+      </a>
+
+      <a href="syllabus.html" class="feature-link">
+        <div class="feature-card">
+          <h3>📊 Syllabus Progress Tracker</h3>
+          <p>
+            Break your syllabus into topics and visually track progress.
+          </p>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <script>
+    // reveal page after auth passes
+    document.getElementById("main").classList.remove("hidden");
+  </script>
+<script>
+  function logout() {
+    console.log("Logout clicked"); // debug line
+    localStorage.removeItem("user");
+    window.location.href = "index.html";
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Stress-Aware Timer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a href="homepage.html" class="home-btn">🏠 Home</a>
+  <div class="container">
+
+    <!-- Stress Selection -->
+    <div id="stress-select" class="stress-container">
+      <h2>How are you feeling right now?</h2>
+      <p class="soft-text">
+        No pressure. Choose what feels right — I’ll adapt the session for you.
+      </p>
+
+      <div class="stress-cards">
+
+        <div class="stress-card high" onclick="startSession('high')">
+          <h3>😵 High Stress</h3>
+          <p>
+            Feeling overwhelmed or drained.<br>
+            We’ll go slow and gentle.
+          </p>
+          <span class="duration">30 min • break • 30 min</span>
+        </div>
+
+        <div class="stress-card medium" onclick="startSession('medium')">
+          <h3>😐 Medium Stress</h3>
+          <p>
+            A bit tense, but manageable.<br>
+            A steady, balanced rhythm.
+          </p>
+          <span class="duration">40 min • break • 40 min</span>
+        </div>
+
+        <div class="stress-card low" onclick="startSession('low')">
+          <h3>😊 Low Stress</h3>
+          <p>
+            Calm and focused.<br>
+            Let’s make the most of it.
+          </p>
+          <span class="duration">60 min • break • 60 min</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Timer Section -->
+    <div id="timer-section" class="hidden">
+      <h2 id="phase">Study Time 📘</h2>
+      <div id="time" class="timer-display">00:00</div>
+
+      <div class="controls">
+  <button class="btn pause" onclick="pauseTimer()">⏸ Pause</button>
+  <button class="btn reset" onclick="resetTimer()">↺ Reset</button>
+</div>
+
+      <audio id="chime" src="chime.mp3"></audio>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

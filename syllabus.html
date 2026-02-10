@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Syllabus Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a href="homepage.html" class="home-btn">🏠 Home</a>
+
+<div class="container">
+
+  <h2>📊 Syllabus Progress</h2>
+  <p class="soft-text">
+    One subject at a time. Progress counts, even if it’s small 🌷
+  </p>
+
+  <!-- ADD SUBJECT -->
+  <div class="add-task">
+    <input 
+      type="text" 
+      id="subject-input" 
+      placeholder="Enter subject name (e.g. Physics)"
+    >
+    <button class="btn add" onclick="addSubject()">＋ Add</button>
+    <button class="btn danger" onclick="clearAllData()">
+  🧹 Clear everything
+</button>
+  </div>
+
+  <!-- SUBJECT CARDS (syllabus opens INSIDE each card) -->
+  <div id="subject-cards" class="features"></div>
+
+  <p class="soft-hint">
+    Tap a subject to open its syllabus ✨
+  </p>
+
+</div>
+
+<script src="syllabus.js"></script>
+</body>
+</html>

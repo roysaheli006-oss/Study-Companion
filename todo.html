@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>To-Do List</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <a href="homepage.html" class="home-btn">🏠 Home</a>
+
+  <div class="container todo-container">
+
+    <h2>📝 To-Do List</h2>
+    <p class="soft-text">
+      This isn’t a deadline monster.  
+      Just a gentle reminder for future-you 🌷
+    </p>
+
+    <!-- Task Bar -->
+    <div class="task-bar">
+      <input type="text" id="task-input" placeholder="Assignment / Homework">
+      <input type="date" id="date-input">
+      <button type="button" class="btn add" onclick="addTask()">＋ Add</button>
+    </div>
+
+    <!-- Cards -->
+    <div id="task-list" class="task-list"></div>
+
+  </div>
+
+  <script src="todo.js"></script>
+</body>
+</html>
